@@ -45,3 +45,76 @@ Registers itself with server
 Sends direct messages
 
 Receives routing messages + broadcasts simultaneously
+
+📥 Installation
+Compile Server
+g++ server.cpp -o server -pthread
+
+Compile Client
+g++ client.cpp -o client -pthread
+
+▶️ Usage
+Start the Server
+./server
+
+Start Clients
+./client Lahore 5001
+./client Karachi 5002
+./client Islamabad 5003
+
+
+Format: ./client <CampusName> <Unique_UDP_Port>
+
+💬 Client Commands
+Command	Description
+CampusName:Message	Send direct TCP message
+BROADCAST:Message	Send broadcast request to server
+exit / quit	Close the client
+📝 Example
+Lahore → Karachi
+Karachi:Hello from Lahore!
+
+
+Karachi receives:
+
+FROM Lahore: Hello from Lahore!
+
+Server Broadcast
+BROADCAST:Class timings updated
+
+
+All clients receive via UDP:
+
+*** UDP BROADCAST RECEIVED ***
+SERVER BROADCAST: Class timings updated
+
+📡 Technologies Used
+
+C++ (Sockets + STL + Threads)
+
+TCP & UDP Transport
+
+select() I/O multiplexing
+
+POSIX threading
+
+Map-based client registry
+
+📌 Purpose
+
+Designed as an academic networking project to demonstrate:
+
+real-time distributed communication
+
+socket programming
+
+message routing
+
+broadcast mechanisms
+
+multi-node message exchange
+Registers itself with server
+
+Sends direct messages
+
+Receives routing messages + broadcasts simultaneously
